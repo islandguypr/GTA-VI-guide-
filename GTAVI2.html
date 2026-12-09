@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GTA VI Guide">
+<title>GTA VI // Chapter & Stealth Guide</title>
+<style>
+  :root{--bg:#09090b;--card:#141419;--bdr:#24242e;--acc:#ff2a85;--acc2:#ff8a00;--txt:#f4f4f6;--mut:#8e8e98;--ok:#30d158;--warn:#ff453a;--sil:#0a84ff}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg);color:var(--txt);padding:14px 14px 70px;max-width:640px;margin:auto}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-top:env(safe-area-inset-top)}
+  h1{font-size:1.15rem;font-weight:800;letter-spacing:.4px;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  #prog{font-size:.82rem;font-weight:700;color:var(--ok)}
+  .bar{height:4px;background:var(--card);border-radius:4px;overflow:hidden;margin-bottom:12px}
+  .fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--ok));width:0%;transition:width .2s}
+  .controls{display:flex;gap:6px;margin-bottom:10px}
+  input[type=search]{flex:1;padding:9px 11px;border-radius:10px;border:1px solid var(--bdr);background:var(--card);color:#fff;font-size:.88rem;outline:none;min-width:0}
+  input[type=search]:focus{border-color:var(--acc)}
+  .f-btn{background:var(--card);border:1px solid var(--bdr);color:var(--mut);padding:0 10px;border-radius:10px;font-size:.74rem;font-weight:700;cursor:pointer;white-space:nowrap}
+  .f-btn.mis.on{border-color:var(--warn);color:var(--warn);background:#261214}
+  .f-btn.sil.on{border-color:var(--sil);color:#5ac8fa;background:#0d2036}
+  .tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{background:var(--card);color:var(--mut);border:1px solid var(--bdr);padding:7px 11px;border-radius:8px;font-size:.76rem;font-weight:600;cursor:pointer;white-space:nowrap}
+  .tab.act{background:var(--acc);border-color:var(--acc);color:#fff}
+  .grp{font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--acc2);margin:14px 2px 6px;display:flex;justify-content:space-between}
+  .item{display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--bdr);padding:10px 12px;border-radius:10px;margin-bottom:7px;cursor:pointer;transition:opacity .15s}
+  .item.done{opacity:.42}
+  .chk{width:18px;height:18px;margin-top:2px;accent-color:var(--acc);flex-shrink:0;pointer-events:none}
+  .meta{flex:1;min-width:0}
+  .title{font-size:.9rem;font-weight:650;display:flex;align-items:center;flex-wrap:wrap;gap:5px;line-height:1.25}
+  .tag{font-size:.6rem;padding:2px 5px;border-radius:4px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+  .t-mis{background:#331418;color:#ff6961;border:1px solid #592026}
+  .t-sil{background:#0e243d;color:#64d2ff;border:1px solid #1b4370}
+  .t-reg{background:#1f1f29;color:#a1a1aa}
+  .t-ch{background:#231b2e;color:#d8b4fe}
+  .desc{font-size:.78rem;color:var(--mut);margin-top:4px;line-height:1.35}
+  footer{margin-top:20px;display:flex;justify-content:center;gap:10px}
+  .util{background:none;border:1px solid var(--bdr);color:var(--mut);padding:6px 10px;border-radius:6px;font-size:.72rem;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <h1>GTA VI // CHAPTER GUIDE</h1>
+  <span id="prog">0/0 (0%)</span>
+</header>
+<div class="bar"><div class="fill" id="fill"></div></div>
+
+<div class="controls">
+  <input type="search" id="q" placeholder="Search chapter, gun, car, quest..." oninput="render()">
+  <button class="f-btn mis" id="mBtn" onclick="toggleFilter('mis')">Missables</button>
+  <button class="f-btn sil" id="sBtn" onclick="toggleFilter('sil')">Silenced</button>
+</div>
+
+<div class="tabs">
+  <button class="tab act" onclick="setTab('chap',this)">By Chapter</button>
+  <button class="tab" onclick="setTab('wep',this)">Weapons</button>
+  <button class="tab" onclick="setTab('veh',this)">Vehicles</button>
+  <button class="tab" onclick="setTab('all',this)">All Items</button>
+</div>
+
+<div id="list"></div>
+
+<footer>
+  <button class="util" onclick="exportData()">Copy Backup JSON</button>
+  <button class="util" onclick="importData()">Restore Backup</button>
+</footer>
+
+<script>
+const SYNC_URL = '';
+const STORAGE_KEY = 'gtavi_guide_v2';
+
+// Schema: [id, cat('wep'|'veh'|'mis'), ch('Ch. 1'|'Ch. 2'|'Ch. 3'|'Ch. 4'|'Ch. 5+'|'Free Roam'), sub('sil'|'reg'|''), name, details, isMissable(1|0)]
+const DATA = [
+  // ================= CHAPTER 1 =================
+  ["c1_01","mis","Ch. 1","","Jason's House Secrets & Boat","[Before Tourist Trap] Inspect house, back deck & shed underneath for Michael's boat reference, 'Lethal by Design' memoir & 'Body Copy' mag.",1],
+  ["c1_02","wep","Ch. 1","reg","Donnie's H&L .38 Revolver","[Don Gone] Open trunk of Donnie's parked red Blista BEFORE loading bag or burning car.",1],
+  ["c1_03","mis","Ch. 1","","Donnie's Aviator Sunglasses","[Don Gone] Check the trailer bathroom shelf during the mission.",1],
+  ["c1_04","mis","Ch. 1","","Shirley's Secret Quest & Focus","Complete Shirley's optional strand in Ch. 1 for a permanent Focus stat boost.",1],
+  ["c1_05","mis","Ch. 1","","Ch. 1 Personal Necklace","Claim personal necklace during Ch. 1 before advancing.",1],
+  ["c1_06","wep","Ch. 1","sil","Suppressed Small Game Rifle","[Wetman Bay] Clear dock guards; open weapon case on kitchen counter inside main dock house.",0],
+  ["c1_07","wep","Ch. 1","reg","Scorpio Assassin Nipper .38","[Permit Keys] Looted during Keys boat run; unlocks gold variant in weapon lockers.",0],
+  ["c1_08","wep","Ch. 1","reg","Gorse 425 Unique Variant","[Permit Keys] Found alongside Scorpio Assassin Nipper during Keys boat run.",0],
+  ["c1_09","wep","Ch. 1","reg","Swamp Bait Akulus","[Pelican Valley] Marsh route pickup; unlocks gold variant in Ammu-Nation lockers.",0],
+  ["c1_10","wep","Ch. 1","reg","Crabshack VF5","[Pelican Valley] Found along Pelican Valley marsh route.",0],
+  ["c1_11","wep","Ch. 1","reg","Marabunta Grande Hobo","[Mainland] Mainland stop unique variant pickup.",0],
+  ["c1_12","wep","Ch. 1","reg","Conspiracist Type 9","[Mainland] Mainland stop pickup (bonus standard Rocket Launcher hidden in nearby Balsero bunker).",0],
+  ["c1_13","wep","Ch. 1","reg","Hunter's Laird 350 Sniper","[Hamlet] Awarded for stopping to assist an injured hunter near Hamlet.",0],
+
+  // ================= CHAPTER 2 =================
+  ["c2_01","mis","Ch. 2","","Lucia's Personal Necklace","[Pay Your Rent] Grab Lucia's necklace during the mission before completing it.",1],
+  ["c2_02","mis","Ch. 2","","Kyle & Red Hulk Easter Egg","[Kyle's Strand - Ch. 2–3] Keep Kyle & his plane intact in mission 1; sparing him in 'Buddy?' keeps him active for Red Hulk.",1],
+  ["c2_03","wep","Ch. 2","reg","Killtelligence SM-69 Sniper","[Lummox County] Awarded by Jason's friend Bret after completing his introductory hunting mission.",0],
+
+  // ================= CHAPTER 3 =================
+  ["c3_01","wep","Ch. 3","reg","Monty's 1922 Pistol (Gold)","[The Missing Link] Re-enter Monty's photo room and grab off floor before exiting with Andrea.",1],
+  ["c3_02","wep","Ch. 3","reg","Gil's Kalinga .50 Pistol","[Safe Word] Crack Nicole's practice safe (save beforehand; fails permanently if you give up).",1],
+  ["c3_03","wep","Ch. 3","reg","Pete's KZ-59 Assault Rifle","[The Last Mile: Passing the Torch] Open marked hangar & loot off table before picking up package.",1],
+  ["c3_04","mis","Ch. 3","","Max Cartel Heist Payout ($150k)","[Heist Prep] Keep all 3 explosives intact in 'Company Property', learn safe minigame, spare Monty early & blow all 3 towers.",1],
+  ["c3_05","mis","Ch. 3","","Crowex Octane 'Bobby Ambrose'","[Dubious Provenance] Accept Benedict Halifax's luxury watch offer on the first prompt to unlock his side story.",1],
+  ["c3_06","veh","Ch. 3","","Custom Vapid '32 Hustler","[Dubious Provenance] Take Halifax watch first; keep calling him until 'Find Halifax' unlocks stash & hot rod.",1],
+  ["c3_07","veh","Ch. 3","","Vanessa's Pink Pfister Growler","[Free Car & Garage] Bayside apt: flip notepad by bed & check dog photo -> Laptop (Muffins/Queen/15) -> Code 92665 at Del Rio Blvd garage.",1],
+  ["c3_08","veh","Ch. 3","","Yago's Tuned Annis Elegy","[After Bumper to Bumper] Accept Yago's race invite immediately when hourglass appears to unlock his racing strand & car.",1],
+  ["c3_09","veh","Ch. 3","","Custom Balsero (Best Tuner)","Unique tuned Balsero variant obtainable during Chapter 3 window.",1],
+
+  // ================= CHAPTER 4 =================
+  ["c4_01","wep","Ch. 4","reg","Francisco's LMG 6","[Headliners] After dealing with DWNPLY in break room, choose 'Stay in the Club' to claim.",1],
+  ["c4_02","mis","Ch. 4","","Vicki's Private Dance","[Right after Girl's Trip] Head straight to Delights club BEFORE starting the next main story mission.",1],
+  ["c4_03","wep","Ch. 4","reg","Furry DW-9 SMG (Furry SMG)","[Vice-Dale - Bayside Night] Complete random encounter rescuing people in animal costumes before police breach.",1],
+
+  // ================= CHAPTER 5+ =================
+  ["c5_01","wep","Ch. 5+","reg","Raul's 1922 Pistol","[Ch. 5 Start] Free-roam back to Raul's group hideout; pick up on table alongside unique sunglasses.",0],
+
+  // ================= FREE ROAM & SILENCED/REGULAR ARSENAL =================
+  ["fr_01","wep","Free Roam","sil","Suppressed Pistol / .45 Tactical","[Ammu-Nation / Custom] Standard suppressed sidearm for stealth takedowns without alerting nearby guards.",0],
+  ["fr_02","wep","Free Roam","sil","Suppressed SMG / MP-Series","[Ammu-Nation / Custom] Suppressor attachment unlocked for close-quarters stealth clears.",0],
+  ["fr_03","wep","Free Roam","sil","Suppressed Carbine / Assault Rifle","[Ammu-Nation / Custom] Mid-range suppressed rifle for silent compound raids.",0],
+  ["fr_04","wep","Free Roam","sil","Suppressed Sniper Rifle","[Ammu-Nation / Custom] Long-range suppressed precision rifle for silent perimeter clearing.",0],
+  ["fr_05","wep","Free Roam","sil","Explorer's Knife (Stealth Melee)","[Emerald Springs - Selkie Hole] Dive deep into the underwater cave system to loot.",0],
+  ["fr_06","wep","Free Roam","sil","Cursed Knife (Stealth Melee)","[Leonard County - Little Hardin Island] Solve St. Lucia Lighthouse mystery & dive to submerged boat.",0],
+  ["fr_07","wep","Free Roam","reg","Low Point Nipper .38 Pistol","[Vice City - Little Cuba] Play as Lucia (Jason won't recognize it) & inspect Payday Loans Store.",0],
+  ["fr_08","wep","Free Roam","reg","Turnt Nipper .38 Compact","[Mariana County - Bobcat Bight] Beside crashed ultralight paramotor along the coast.",0],
+  ["fr_09","wep","Free Roam","reg","Mr. Mangrove Laird Bolt-Action","[Mariana County] Reward near conclusion of the Skunk Ape / Bigfoot quest arc.",0],
+  ["fr_10","wep","Free Roam","reg","Cold War 556 Assault Rifle","[Mariana County] Standout weapon cache in Mariana County.",0],
+  ["fr_11","wep","Free Roam","reg","CPD Moreland 850","[Mariana County] Standout law enforcement shotgun variant in Mariana County.",0],
+  ["fr_12","wep","Free Roam","reg","Martha's 1922 Pistol","[Northern Lummox County] Drop down cellar of Outlaw's Cabin, climb up & inspect fireplace; drops from chimney.",0],
+  ["fr_13","wep","Free Roam","reg","Lyle's H&L .38 Revolver","[Lummox County - South of Bonanza] Inside trunk of vintage Vamos parked inside rundown shed.",0],
+  ["fr_14","mis","Free Roam","","UFO & Alien Questline","[Leonida Easter Egg] Complete alien encounter/abduction strand for permanent stat boosts.",0],
+  ["fr_15","mis","Free Roam","","Skunk Ape / Bigfoot Mystery","[Mariana County - Ch. 1+] Starts in Ch. 1 (never expires); leads to Mr. Mangrove's Bolt-Action Rifle.",0],
+  ["fr_16","mis","Free Roam","","Haunted St. Lucia Lighthouse","[Leonard County - Little Hardin Island] Solve lighthouse paranormal mystery to unlock submerged Cursed Knife.",0],
+  ["fr_17","mis","Free Roam","","Vice City Portal & President's Bunker","[World Easter Eggs] Hidden map anomalies and subterranean bunker secrets across Leonida.",0],
+
+  // ================= STANDOUT & TOP VEHICLES =================
+  ["v01","veh","Free Roam","","Andrew Node's Truffade Thrax","[Fastest Car - 9.2 SPD] Standout Supercar; highest top speed rating in GTA VI.",0],
+  ["v02","veh","Free Roam","","Truffade Thrax (Standard)","[Super - 8.7 SPD] Legendary Motorsport / Downtown Vice City exotic spawns.",0],
+  ["v03","veh","Free Roam","","Endurance Mamba GT","[Coupe - 7.8 SPD] High-performance Declasse Mamba GT standout variant.",0],
+  ["v04","veh","Free Roam","","'64 Mamba GT","[Sports - 6.9 SPD] Classic Declasse Mamba GT roadster variant.",0],
+  ["v05","veh","Free Roam","","Grotti Cheetah 1010","[Super - 7.7 SPD] Vice Beach exotic dealership & high-end traffic.",0],
+  ["v06","veh","Free Roam","","Black Widow / Honeycomb Emerus","[Super - 8.9 SPD] Progen Emerus standout variants (#2 overall speed & 8.4 handling).",0],
+  ["v07","veh","Free Roam","","Grotti Status RSX / Dolce Vita","[Super - 8.7 SPD] Standout Grotti RSX variants with top-tier acceleration.",0],
+  ["v08","veh","Free Roam","","Pegassi Dante's Vitello","[Super - 8.6 SPD] Standout Pegassi supercar with 8.9 acceleration & 8.6 handling.",0],
+  ["v09","veh","Free Roam","","Pfister Class Act Comet","[Sports - 8.5 SPD] Standout Pfister Comet sports variant.",0],
+  ["v10","veh","Free Roam","","Piccia Dragon Gate Furia","[Super - 8.5 SPD] Standout Piccia Furia variant.",0],
+  ["v11","veh","Free Roam","","Bravado Devil's Rope Gauntlet","[Muscle - 8.3 SPD] Fastest muscle car variant in Leonida.",0],
+  ["v12","veh","Free Roam","","Pegassi Gold Rope Infernus","[Super - 8.3 SPD] Standout Infernus variant (also look for '96 Infernus classic).",0],
+  ["v13","veh","Free Roam","","Granforma Tsunami Zorrusso","[Super - 8.3 SPD] High-durability standout Zorrusso variant.",0],
+  ["v14","veh","Free Roam","","Raul's Pegassi Tempesta","[Super - 8.1 SPD] Off-road tuned standout supercar (5.8 off-road rating).",0],
+  ["v15","veh","Free Roam","","Maibatsu Penumbra (Tribute)","[Coupe - 7.2 SPD] Paul Walker tribute standout coupe.",0],
+  ["v16","veh","Free Roam","","Principe Burnished Alvino","[Bike - 7.6 SPD] Fastest standout motorcycle in GTA VI (also Emilio's Lectro & KD's SFB 1000).",0],
+  ["v17","veh","Free Roam","","Jason's Vapid Ganado","[Personal Vehicle] Starter signature pickup; register stolen vehicles to claim & summon via Scooter Bros app.",0]
+];
+
+let tab = 'chap', flt = {mis: false, sil: false};
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+function setTab(t, el) {
+  tab = t;
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('act'));
+  el.classList.add('act');
+  render();
+}
+
+function toggleFilter(k) {
+  flt[k] = !flt[k];
+  document.getElementById(k === 'mis' ? 'mBtn' : 'sBtn').classList.toggle('on', flt[k]);
+  render();
+}
+
+function toggle(id) {
+  state[id] ? delete state[id] : state[id] = 1;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if (SYNC_URL) {
+    fetch(SYNC_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(state)
+    }).catch(() => {});
+  }
+  render();
+}
+
+function cardHTML([id, cat, ch, sub, name, desc, mis]) {
+  let badges = '';
+  if (mis) badges += '<span class="tag t-mis">Missable</span>';
+  if (sub === 'sil') badges += '<span class="tag t-sil">Silenced</span>';
+  if (sub === 'reg') badges += '<span class="tag t-reg">Regular</span>';
+  if (tab !== 'chap') badges += `<span class="tag t-ch">${ch}</span>`;
+
+  return `<div class="item ${state[id]?'done':''}" onclick="toggle('${id}')">
+    <input class="chk" type="checkbox" ${state[id]?'checked':''}>
+    <div class="meta">
+      <div class="title"><span>${name}</span>${badges}</div>
+      <div class="desc">${desc}</div>
+    </div>
+  </div>`;
+}
+
+function render() {
+  const q = document.getElementById('q').value.toLowerCase().trim();
+  const list = document.getElementById('list');
+  let done = 0, html = '';
+
+  const filtered = DATA.filter(row => {
+    const [id, cat, ch, sub, name, desc, mis] = row;
+    if (state[id]) done++;
+    if (tab === 'wep' && cat !== 'wep') return false;
+    if (tab === 'veh' && cat !== 'veh') return false;
+    if (tab === 'chap' && cat === 'veh' && !mis) return false;
+    if (flt.mis && !mis) return false;
+    if (flt.sil && sub !== 'sil') return false;
+    if (q && !name.toLowerCase().includes(q) && !desc.toLowerCase().includes(q) && !ch.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if (tab === 'chap') {
+    const chapters = ['Ch. 1', 'Ch. 2', 'Ch. 3', 'Ch. 4', 'Ch. 5+', 'Free Roam'];
+    chapters.forEach(c => {
+      const items = filtered.filter(r => r[2] === c);
+      if (!items.length) return;
+      const cDone = items.filter(r => state[r[0]]).length;
+      html += `<div class="grp"><span>${c}</span><span>${cDone}/${items.length}</span></div>`;
+      items.forEach(r => html += cardHTML(r));
+    });
+  } else if (tab === 'wep') {
+    const groups = [['sil', 'Silenced / Stealth Weapons'], ['reg', 'Regular / Loud Weapons']];
+    groups.forEach(([code, label]) => {
+      const items = filtered.filter(r => r[3] === code);
+      if (!items.length) return;
+      html += `<div class="grp"><span>${label}</span><span>${items.length}</span></div>`;
+      items.forEach(r => html += cardHTML(r));
+    });
+  } else {
+    filtered.forEach(r => html += cardHTML(r));
+  }
+
+  list.innerHTML = html || '<div style="text-align:center;color:var(--mut);padding:30px;font-size:.85rem">No matching items found.</div>';
+  const pct = DATA.length ? Math.round((done / DATA.length) * 100) : 0;
+  document.getElementById('prog').textContent = `${done}/${DATA.length} (${pct}%)`;
+  document.getElementById('fill').style.width = pct + '%';
+}
+
+function exportData() {
+  navigator.clipboard?.writeText(JSON.stringify(state));
+  alert('Progress JSON copied to clipboard!');
+}
+
+function importData() {
+  const raw = prompt('Paste your backup JSON:');
+  if (!raw) return;
+  try {
+    state = JSON.parse(raw);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    render();
+  } catch (e) { alert('Invalid JSON format.'); }
+}
+
+if (SYNC_URL) {
+  fetch(SYNC_URL).then(r => r.json()).then(remote => {
+    if (remote && typeof remote === 'object') {
+      state = {...state, ...remote};
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render();
+    }
+  }).catch(() => {});
+}
+
+render();
+</script>
+</body>
+</html>
