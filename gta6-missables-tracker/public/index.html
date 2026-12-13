@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="GTA VI Tracker" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#090514" />
+  <meta name="description" content="Grand Theft Auto VI Chapter-by-Chapter Missable Mission, Weapon, Vehicle & Collectible Guide and Tracker based on IGN's GTA 6 Guide." />
+  <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="favicon-icon" rel="icon" type="image/png" href="" />
+  <link id="web-manifest" rel="manifest" href="" />
+  <title>GTA VI — Vice City Missables Guide &amp; Chapter Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite">Saved</div>
+
+  <div class="app-shell">
+    <!-- Sticky Neon Header -->
+    <header class="top-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">VI</div>
+          <div style="min-width:0">
+            <h1 class="brand-title">
+              <span>VICE MISSABLES</span>
+              <span id="user-pill" class="user-pill" style="display:none">@user</span>
+            </h1>
+            <p class="brand-sub">GTA VI Chapter Tracker • IGN Missables Guide</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="btn-cloud-sync" class="btn" type="button" title="Cloudflare KV Account Sync">
+            <span id="sync-dot" class="sync-dot"></span>
+            <span id="sync-label">Cloud Sync</span>
+          </button>
+          <button id="btn-install-app" class="btn btn-neon-cyan hide-sm" type="button" title="Add to iPhone/Safari Home Screen">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            <span>PWA App</span>
+          </button>
+          <button id="btn-settings" class="btn btn-icon" type="button" title="Backup, Export & Settings" aria-label="Backup and Settings">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Hero Banner + Completion HUD -->
+      <section class="hero-card">
+        <svg class="hero-palm-svg" viewBox="0 0 240 170" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="170" cy="72" r="46" fill="url(#sunGrad)" opacity="0.7"/>
+          <path d="M150 170 C156 125, 166 95, 174 68" stroke="#080412" stroke-width="8" stroke-linecap="round"/>
+          <path d="M174 68 C154 55, 130 56, 114 70" stroke="#080412" stroke-width="5" stroke-linecap="round"/>
+          <path d="M174 68 C192 52, 214 54, 228 67" stroke="#080412" stroke-width="5" stroke-linecap="round"/>
+          <path d="M174 68 C164 46, 146 36, 128 38" stroke="#080412" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M174 68 C186 44, 206 36, 224 40" stroke="#080412" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M174 68 C158 72, 142 84, 132 98" stroke="#080412" stroke-width="4" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="sunGrad" x1="170" y1="26" x2="170" y2="118" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#ffd166"/>
+              <stop offset="0.55" stop-color="#ff7a45"/>
+              <stop offset="1" stop-color="#ff2e97"/>
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <div class="hero-grid">
+          <div>
+            <span class="hero-eyebrow">🌴 LEONIDA COMPLETION PROTOCOL • IGN GUIDE</span>
+            <h2 class="hero-headline">DON'T MISS A SINGLE MISSION IN VICE CITY</h2>
+            <p class="hero-sub">
+              Every chapter-locked side mission, unique weapon, custom vehicle, collectible card, and point-of-no-return cutoff across all 5 chapters of <strong>Grand Theft Auto VI</strong>.
+            </p>
+            <div class="hero-warning">
+              <span>⚠️</span>
+              <span><strong>NO MISSION REPLAY / NO CHAPTER SELECT:</strong> Autosaves overwrite after every mission. Use the <strong>Save Slots</strong> tab to keep rotating manual saves before every chapter cutoff.</span>
+            </div>
+          </div>
+
+          <div class="progress-hud">
+            <div class="ring-wrap">
+              <svg class="ring-svg" viewBox="0 0 104 104">
+                <defs>
+                  <linearGradient id="viceRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ff2e97" />
+                    <stop offset="50%" stop-color="#ff7a45" />
+                    <stop offset="100%" stop-color="#00f0ff" />
+                  </linearGradient>
+                </defs>
+                <circle class="ring-bg" cx="52" cy="52" r="44"></circle>
+                <circle id="overall-ring" class="ring-fill" cx="52" cy="52" r="44" stroke-dasharray="276.46" stroke-dashoffset="276.46"></circle>
+              </svg>
+              <div class="ring-label">
+                <span id="overall-pct" class="ring-pct">0%</span>
+                <span id="overall-count" class="ring-count">0 / 0</span>
+              </div>
+            </div>
+            <div class="hud-stats">
+              <div class="hud-stat">Hard: <strong id="stat-hard">0/0</strong></div>
+              <div class="hud-stat">Saves: <strong id="stat-saves">0/6</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter Navigation Tabs -->
+      <nav class="chapter-nav-wrap" aria-label="Chapter selector">
+        <div id="chapter-tabs" class="chapter-tabs"></div>
+      </nav>
+
+      <!-- Filter & Search Command Bar -->
+      <section id="filter-bar" class="filter-bar vice-glass">
+        <div class="search-box">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+          <input id="search-input" class="search-input" type="search" placeholder="Search missions, weapons, NPCs, cutoffs (e.g. Donnie, Starlet, Impaler)..." />
+        </div>
+
+        <select id="filter-category" class="filter-select" aria-label="Filter by category">
+          <option value="all">All Categories</option>
+          <option value="mission">🎯 Missable Missions</option>
+          <option value="weapon">🔫 Unique Weapons</option>
+          <option value="clothing">🕶️ Clothing &amp; Gear</option>
+          <option value="vehicle">🏎️ Vehicles &amp; Garages</option>
+          <option value="collectible">🃏 Cards &amp; Collectibles</option>
+          <option value="alert">⚠️ Cutoffs &amp; Saves</option>
+        </select>
+
+        <select id="filter-risk" class="filter-select" aria-label="Filter by risk">
+          <option value="all">All Risk Levels</option>
+          <option value="hard">🔴 Hard Missable</option>
+          <option value="timed">🟠 Timed / Cutoff</option>
+          <option value="choice">🟣 Choice Lock</option>
+          <option value="reminder">🔵 Reminder / Tip</option>
+        </select>
+
+        <select id="filter-character" class="filter-select" aria-label="Filter by protagonist">
+          <option value="all">Jason &amp; Lucia</option>
+          <option value="Jason">Jason</option>
+          <option value="Lucia">Lucia</option>
+          <option value="Both">Both</option>
+        </select>
+
+        <button id="btn-hide-done" class="toggle-chip" type="button">Hide Completed</button>
+        <button id="btn-spoiler-safe" class="toggle-chip active" type="button" title="Blur plot-sensitive walkthrough notes until hovered or clicked">🛡️ Spoiler-Safe</button>
+      </section>
+
+      <!-- Main Dynamic Content -->
+      <section id="content-root"></section>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div>
+          Guide data structured from <a href="https://www.ign.com/wikis/gta-6" target="_blank" rel="noopener noreferrer">IGN's GTA 6 Wiki</a> &amp; <a href="https://www.ign.com/wikis/gta-6/Optional_Missions" target="_blank" rel="noopener noreferrer">Optional Missions Hub</a>. Fan-made tracker.
+        </div>
+        <div>Powered by Cloudflare Workers + KV Sync</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Cloud Sync Auth Modal -->
+  <div id="modal-auth" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="auth-modal-title" class="modal-title">CLOUDFLARE CLOUD SYNC</h3>
+        <button class="btn btn-icon" type="button" data-close-modal="modal-auth">✕</button>
+      </div>
+
+      <div id="auth-logged-out">
+        <p style="margin:0 0 12px;font-size:12.5px;color:var(--text-soft);line-height:1.5;">
+          Your checklist always saves locally on this device. Sign in or create a free sync profile (username + PIN) to sync across your phone, tablet, and PC via Cloudflare KV.
+        </p>
+
+        <div class="auth-tabs">
+          <button id="tab-login" class="auth-tab active" type="button">Sign In</button>
+          <button id="tab-register" class="auth-tab" type="button">Create Profile</button>
+        </div>
+
+        <div id="auth-error" class="error-msg"></div>
+
+        <form id="auth-form">
+          <div class="form-field">
+            <label for="auth-username">Username (letters, numbers, _ or -)</label>
+            <input id="auth-username" class="form-input" type="text" autocomplete="username" placeholder="e.g. vice_king" required minlength="3" maxlength="24" />
+          </div>
+          <div class="form-field">
+            <label for="auth-pin">PIN or Passcode (4–32 chars)</label>
+            <input id="auth-pin" class="form-input" type="password" autocomplete="current-password" placeholder="••••" required minlength="4" maxlength="32" />
+          </div>
+          <button id="auth-submit-btn" class="btn btn-neon-pink" type="submit" style="width:100%;padding:11px;">
+            Sign In &amp; Sync
+          </button>
+        </form>
+      </div>
+
+      <div id="auth-logged-in" style="display:none;">
+        <div class="vice-glass" style="border-radius:14px;padding:14px;margin-bottom:14px;">
+          <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;font-family:var(--font-mono);">Connected Profile</div>
+          <div id="auth-connected-user" style="font-size:18px;font-weight:700;color:var(--neon-cyan);margin-top:3px;">@user</div>
+          <div id="auth-last-sync" style="font-size:11.5px;color:var(--text-soft);margin-top:4px;">Last synced: just now</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="btn-force-sync" class="btn btn-neon-cyan" type="button" style="flex:1;padding:10px;">↻ Sync Now</button>
+          <button id="btn-logout" class="btn" type="button" style="flex:1;padding:10px;border-color:rgba(255,46,151,0.45);color:#ff8ec6;">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & Backup Modal -->
+  <div id="modal-settings" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="settings-modal-title" class="modal-title">BACKUP &amp; SETTINGS</h3>
+        <button class="btn btn-icon" type="button" data-close-modal="modal-settings">✕</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button id="btn-export-json" class="btn btn-neon-cyan" type="button" style="width:100%;padding:11px;">
+          ⬇ Export Progress Backup (.json)
+        </button>
+
+        <label class="btn" style="width:100%;padding:11px;cursor:pointer;">
+          ⬆ Import Progress Backup (.json)
+          <input id="input-import-json" type="file" accept="application/json" style="display:none;" />
+        </label>
+
+        <button id="btn-expand-all" class="btn" type="button" style="width:100%;padding:10px;">
+          📖 Toggle Expand All Walkthrough Guides
+        </button>
+
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.1);margin:6px 0;" />
+
+        <button id="btn-reset-progress" class="btn" type="button" style="width:100%;padding:10px;border-color:rgba(255,46,151,0.5);color:#ff80be;">
+          🗑️ Reset All Checkmarks &amp; Notes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Safari / Mobile PWA Install Modal -->
+  <div id="modal-pwa" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pwa-modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="pwa-modal-title" class="modal-title">INSTALL AS PHONE APP</h3>
+        <button class="btn btn-icon" type="button" data-close-modal="modal-pwa">✕</button>
+      </div>
+      <p style="margin:0 0 12px;font-size:13px;color:var(--text-soft);line-height:1.55;">
+        Keep this Vice City tracker on your phone right next to your controller while playing GTA VI:
+      </p>
+      <ol style="margin:0 0 14px;padding-left:18px;font-size:12.5px;color:var(--text-main);line-height:1.65;">
+        <li>Open this URL in <strong>Safari</strong> (iPhone/iPad) or <strong>Chrome</strong> (Android).</li>
+        <li>Tap the <strong>Share</strong> icon (square with arrow) or browser menu.</li>
+        <li>Tap <strong>Add to Home Screen</strong> to install with the neon <strong>VI</strong> icon.</li>
+      </ol>
+      <button class="btn btn-neon-pink" type="button" data-close-modal="modal-pwa" style="width:100%;padding:10px;">Got It</button>
+    </div>
+  </div>
+
+  <script src="/data.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

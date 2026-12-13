@@ -1,0 +1,15 @@
+{
+  "name": "gta6-missables-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GTA VI Missable Mission Guide & Chapter Tracker (IGN-based) on Cloudflare Workers with KV Cloud Sync",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
